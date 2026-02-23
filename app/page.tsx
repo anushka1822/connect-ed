@@ -17,8 +17,8 @@ function NoConversations() {
   // ... existing code ...
   return (
     <div className="flex flex-col items-center justify-center h-full text-center px-4">
-      <h2 className="text-lg font-semibold text-gray-700">No Conversations</h2>
-      <p className="text-sm text-gray-500 mt-2">
+      <h2 className="text-lg font-semibold text-foreground">No Conversations</h2>
+      <p className="text-sm text-muted-foreground mt-2">
         You don't have any active chats yet. Search for a user to start one!
       </p>
     </div>
@@ -28,15 +28,15 @@ function NoConversations() {
 function SelectChatPlaceholder() {
   // ... existing code ...
   return (
-    <div className="flex flex-col items-center justify-center h-full bg-gray-50 text-center px-4">
-      <div className="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mb-4">
+    <div className="flex flex-col items-center justify-center h-full bg-muted/10 text-center px-4">
+      <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mb-4">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
           strokeWidth={1.5}
           stroke="currentColor"
-          className="w-8 h-8 text-gray-400"
+          className="w-8 h-8 text-muted-foreground"
         >
           <path
             strokeLinecap="round"
@@ -45,8 +45,8 @@ function SelectChatPlaceholder() {
           />
         </svg>
       </div>
-      <h2 className="text-xl font-semibold text-gray-800">Tars Chat</h2>
-      <p className="text-sm text-gray-500 mt-2 max-w-sm">
+      <h2 className="text-xl font-semibold text-foreground">Tars Chat</h2>
+      <p className="text-sm text-muted-foreground mt-2 max-w-sm">
         Select an existing conversation from the sidebar or start a new one to begin chatting.
       </p>
     </div>
@@ -55,7 +55,7 @@ function SelectChatPlaceholder() {
 
 function TypingIndicator({ name }: { name: string }) {
   return (
-    <div className="flex items-center gap-2 px-4 py-2 text-gray-400">
+    <div className="flex items-center gap-2 px-4 py-2 text-muted-foreground">
       <div className="flex gap-1">
         <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]"></div>
         <div className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]"></div>
@@ -99,7 +99,7 @@ export default function Home() {
   const showChatArea = !!selectedChatId;
 
   const scrollToBottom = (behavior: ScrollBehavior = "smooth") => {
-    messagesEndRef.current?.scrollIntoView({ behavior });
+    messagesEndRef.current?.scrollIntoView({ behavior, block: "end" });
   };
 
 
@@ -188,10 +188,10 @@ export default function Home() {
   return (
     <>
       <AuthLoading>
-        <div className="flex items-center justify-center h-screen bg-gray-50">
+        <div className="flex items-center justify-center h-screen bg-background">
           <div className="flex flex-col items-center gap-4">
-            <div className="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
-            <p className="text-gray-500 font-medium">Loading Tars Chat...</p>
+            <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+            <p className="text-muted-foreground font-medium">Loading Tars Chat...</p>
           </div>
         </div>
       </AuthLoading>
@@ -233,7 +233,7 @@ export default function Home() {
                   <input
                     type="text"
                     placeholder="Search users..."
-                    className="w-full pl-9 pr-4 py-2 bg-input/40 border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground text-sm"
+                    className="w-full pl-9 pr-4 py-2 bg-input/40 border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all placeholder:text-muted-foreground text-sm text-foreground"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
@@ -252,19 +252,19 @@ export default function Home() {
 
             <div className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
               {searchTerm && searchResults ? (
-                <div className="p-2 border-b border-gray-100 bg-gray-50">
-                  <p className="text-xs text-gray-500 font-semibold mb-2 px-2 uppercase tracking-wider">Search Results</p>
+                <div className="p-2 border-b border-border/50 bg-muted/10">
+                  <p className="text-xs text-muted-foreground font-semibold mb-2 px-2 uppercase tracking-wider">Search Results</p>
                   {searchResults.length === 0 ? (
-                    <p className="p-2 text-sm text-gray-500">No users found.</p>
+                    <p className="p-2 text-sm text-muted-foreground">No users found.</p>
                   ) : (
                     searchResults.map(u => (
                       <button
                         key={u._id}
                         onClick={() => handleStartChat(u._id)}
-                        className="w-full text-left p-2 hover:bg-white rounded-md flex items-center gap-3 transition-colors"
+                        className="w-full text-left p-2 hover:bg-muted rounded-md flex items-center gap-3 transition-colors"
                       >
-                        <img src={u.pictureUrl || "https://ui-avatars.com/api/?name=" + encodeURIComponent(u.name)} alt={u.name} className="w-10 h-10 rounded-full border border-gray-200" />
-                        <span className="font-medium text-sm text-gray-700">{u.name}</span>
+                        <img src={u.pictureUrl || "https://ui-avatars.com/api/?name=" + encodeURIComponent(u.name)} alt={u.name} className="w-10 h-10 rounded-full border border-border" />
+                        <span className="font-medium text-sm text-foreground">{u.name}</span>
                       </button>
                     ))
                   )}
@@ -387,7 +387,7 @@ export default function Home() {
                 <div
                   ref={scrollContainerRef}
                   onScroll={handleScroll}
-                  className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-muted/10 pb-32 relative custom-scrollbar"
+                  className="flex-1 overflow-y-auto p-4 md:p-6 space-y-6 bg-muted/10 relative custom-scrollbar"
                 >
                   {!messages ? (
                     <div className="flex justify-center items-center h-full">
@@ -430,7 +430,7 @@ export default function Home() {
                           );
                         });
                       })()}
-                      <div ref={messagesEndRef} />
+                      <div ref={messagesEndRef} className="h-32 md:h-40 shrink-0" />
                     </>
                   )}
 
@@ -463,7 +463,7 @@ export default function Home() {
                       type="text"
                       value={messageContent}
                       onChange={handleInputChange}
-                      className="flex-1 py-3.5 pl-6 pr-14 border border-input rounded-full focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground bg-input/40 shadow-inner transition-all text-[15px]"
+                      className="flex-1 py-3.5 pl-6 pr-14 border border-input rounded-full focus:outline-none focus:ring-2 focus:ring-primary/50 placeholder:text-muted-foreground bg-input/40 shadow-inner transition-all text-[15px] text-foreground"
                       placeholder="Type a message..."
                     />
                     <button
