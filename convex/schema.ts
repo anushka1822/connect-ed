@@ -24,4 +24,10 @@ export default defineSchema({
         isRead: v.boolean(),
         createdAt: v.number(),
     }),
+
+    typing_indicators: defineTable({
+        conversationId: v.id("conversations"),
+        userId: v.id("users"),
+        expiresAt: v.number(),
+    }).index("by_conversation_user", ["conversationId", "userId"]),
 });
