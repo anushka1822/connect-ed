@@ -1,19 +1,20 @@
 "use client";
 
 import { useUser } from "@clerk/nextjs";
-import { useMutation } from "convex/react";
+import { useConvexAuth, useMutation } from "convex/react";
 import { useEffect } from "react";
 import { api } from "@/convex/_generated/api";
 
 export function UserSync() {
     const { user } = useUser();
+    const { isAuthenticated } = useConvexAuth();
     const storeUser = useMutation(api.users.storeUser);
 
     useEffect(() => {
-        if (user) {
+        if (isAuthenticated && user) {
             storeUser();
         }
-    }, [user, storeUser]);
+    }, [isAuthenticated, user, storeUser]);
 
     return null;
 }
