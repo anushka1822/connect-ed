@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 
 import { Toaster } from "@/components/ui/toaster";
 
+// Essential application wrapper with global providers
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -29,14 +30,14 @@ export default function RootLayout({
         <body
           className={`${outfit.variable} font-sans antialiased bg-background text-foreground selection:bg-primary selection:text-primary-foreground`}
         >
-          <ThemeProvider
+          <ThemeProvider // Client-side theme management
             attribute="class"
             defaultTheme="system"
             enableSystem
             disableTransitionOnChange
           >
             <ConvexClientProvider>
-              <UserSync />
+              <UserSync /> {/* Syncs Clerk user to Convex */}
               {children}
               <Toaster />
             </ConvexClientProvider>

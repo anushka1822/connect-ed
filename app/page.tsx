@@ -71,6 +71,7 @@ function TypingIndicator({ name }: { name: string }) {
   );
 }
 
+// Main chat application interface
 export default function Home() {
   const { user } = useUser();
   const [selectedChatId, setSelectedChatId] = useState<any>(null);
@@ -124,10 +125,12 @@ export default function Home() {
 
   const me = useQuery(api.users.getMe);
 
+  // Reset scroll state on chat change
   useEffect(() => {
     setHasScrolledInitial(false);
   }, [selectedChatId]);
 
+  // Initial scroll to unread/bottom
   useEffect(() => {
     if (selectedChatId && messages && messages.length > 0 && !hasScrolledInitial) {
       // Find first unread message from others
@@ -146,6 +149,7 @@ export default function Home() {
     }
   }, [selectedChatId, messages, hasScrolledInitial, me?._id]);
 
+  // Sticky scroll to bottom for new messages
   useEffect(() => {
     if (messages && messages.length > 0 && hasScrolledInitial) {
       if (!isScrolledUp) {
@@ -167,6 +171,7 @@ export default function Home() {
     setIsScrolledUp(isUp);
   };
 
+  // Automatically mark messages as read
   useEffect(() => {
     if (selectedChatId) {
       markAsRead({ conversationId: selectedChatId });
@@ -625,7 +630,7 @@ export default function Home() {
                                     </PopoverTrigger>
                                     <PopoverContent className="w-fit p-2" side="top" align="center">
                                       <div className="flex gap-1">
-                                        {["👍"].map((emoji) => (
+                                        {["👍", "😲", "😂", "❤️"].map((emoji) => (
                                           <button
                                             key={emoji}
                                             onClick={() => toggleReaction({ messageId: msg._id, emoji })}

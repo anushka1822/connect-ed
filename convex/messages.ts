@@ -1,6 +1,7 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
+// Sends a message and updates conversation meta
 export const sendMessage = mutation({
     args: {
         conversationId: v.id("conversations"),
@@ -38,6 +39,7 @@ export const sendMessage = mutation({
     },
 });
 
+// Fetches history for a conversation
 export const getMessages = query({
     args: { conversationId: v.id("conversations") },
     handler: async (ctx, args) => {
@@ -55,6 +57,7 @@ export const getMessages = query({
         return messages.sort((a, b) => a.createdAt - b.createdAt);
     },
 });
+// Marks incoming messages as read
 export const markMessagesAsRead = mutation({
     args: { conversationId: v.id("conversations") },
     handler: async (ctx, args) => {
@@ -87,6 +90,7 @@ export const markMessagesAsRead = mutation({
     },
 });
 
+// Soft-deletes a user's own message
 export const deleteMessage = mutation({
     args: { messageId: v.id("messages") },
     handler: async (ctx, args) => {
@@ -113,6 +117,7 @@ export const deleteMessage = mutation({
     },
 });
 
+// Toggles an emoji reaction on a message
 export const toggleReaction = mutation({
     args: { messageId: v.id("messages"), emoji: v.string() },
     handler: async (ctx, args) => {

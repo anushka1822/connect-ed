@@ -2,6 +2,7 @@ import { mutation, query, internalMutation } from "./_generated/server";
 import { v } from "convex/values";
 import { internal } from "./_generated/api";
 
+// Starts typing indicator with auto-expiry
 export const setTyping = mutation({
     args: { conversationId: v.id("conversations") },
     handler: async (ctx, args) => {
@@ -44,6 +45,7 @@ export const setTyping = mutation({
     },
 });
 
+// Manually clears typing indicator
 export const clearTyping = mutation({
     args: { conversationId: v.id("conversations") },
     handler: async (ctx, args) => {
@@ -72,6 +74,7 @@ export const clearTyping = mutation({
     },
 });
 
+// Internal: cleans up expired indicators
 export const removeTyping = internalMutation({
     args: { conversationId: v.id("conversations"), userId: v.id("users") },
     handler: async (ctx, args) => {
@@ -88,6 +91,7 @@ export const removeTyping = internalMutation({
     },
 });
 
+// Checks if a specific user is typing
 export const getTypingStatus = query({
     args: { conversationId: v.id("conversations"), otherUserId: v.id("users") },
     handler: async (ctx, args) => {

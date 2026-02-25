@@ -1,5 +1,6 @@
 import { mutation, query } from "./_generated/server";
 
+// Creates or updates user record on login
 export const storeUser = mutation({
     args: {},
     handler: async (ctx) => {
@@ -33,6 +34,7 @@ export const storeUser = mutation({
         });
     },
 });
+// Updates online status timestamp
 export const updateHeartbeat = mutation({
     args: {},
     handler: async (ctx) => {
@@ -53,6 +55,7 @@ export const updateHeartbeat = mutation({
         }
     },
 });
+// Gets current user data
 export const getMe = query({
     args: {},
     handler: async (ctx) => {

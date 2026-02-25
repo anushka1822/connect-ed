@@ -1,6 +1,7 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 
+// Gets or creates a 1-on-1 conversation
 export const getOrCreateConversation = mutation({
     args: { otherUserId: v.id("users") },
     handler: async (ctx, args) => {
@@ -53,6 +54,7 @@ export const getOrCreateConversation = mutation({
     },
 });
 
+// Lists active conversations for the current user
 export const getMyConversations = query({
     args: {},
     handler: async (ctx) => {
@@ -149,6 +151,7 @@ export const getMyConversations = query({
     },
 });
 
+// Creates a new group chat
 export const createGroup = mutation({
     args: {
         name: v.string(),
