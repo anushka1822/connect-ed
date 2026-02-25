@@ -45,7 +45,7 @@ function SelectChatPlaceholder() {
           />
         </svg>
       </div>
-      <h2 className="text-xl font-semibold text-foreground">Tars Chat</h2>
+      <h2 className="text-xl font-semibold text-foreground">Connect-ed</h2>
       <p className="text-sm text-muted-foreground mt-2 max-w-sm">
         Select an existing conversation from the sidebar or start a new one to begin chatting.
       </p>
@@ -191,7 +191,7 @@ export default function Home() {
         <div className="flex items-center justify-center h-screen bg-background">
           <div className="flex flex-col items-center gap-4">
             <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-            <p className="text-muted-foreground font-medium">Loading Tars Chat...</p>
+            <p className="text-muted-foreground font-medium">Loading Connect-ed...</p>
           </div>
         </div>
       </AuthLoading>

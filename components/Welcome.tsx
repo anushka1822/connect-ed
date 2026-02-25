@@ -23,7 +23,7 @@ export default function Welcome() {
                         />
                     </svg>
                 </div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome to Tars Chat</h1>
+                <h1 className="text-3xl font-bold text-gray-900 mb-2">Welcome to Connect-ed</h1>
                 <p className="text-gray-500 mb-8">
                     The ultimate real-time messaging experience. Connect with your friends and colleagues instantly.
                 </p>

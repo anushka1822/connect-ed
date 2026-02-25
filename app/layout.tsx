@@ -12,7 +12,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Tars Chat | Premium Communication",
+  title: "Connect-ed | Premium Communication",
   description: "A beautifully modern real-time chat application.",
 };
 
