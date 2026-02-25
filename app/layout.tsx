@@ -1,4 +1,4 @@
-import { ClerkProvider } from "@clerk/nextjs";
+import { ClerkProvider } from "@clerk/nextjs"; // Verified Clerk import
 import { ConvexClientProvider } from "@/components/ConvexClientProvider";
 import { UserSync } from "@/components/UserSync";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   title: "Connect-ed | Premium Communication",
   description: "A beautifully modern real-time chat application.",
 };
+
+import { Toaster } from "@/components/ui/toaster";
 
 export default function RootLayout({
   children,
@@ -36,6 +38,7 @@ export default function RootLayout({
             <ConvexClientProvider>
               <UserSync />
               {children}
+              <Toaster />
             </ConvexClientProvider>
           </ThemeProvider>
         </body>

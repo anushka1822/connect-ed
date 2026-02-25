@@ -14,6 +14,8 @@ export default defineSchema({
     conversations: defineTable({
         participants: v.array(v.id("users")),
         lastMessageId: v.optional(v.id("messages")),
+        isGroup: v.optional(v.boolean()),
+        groupName: v.optional(v.string()),
         updatedAt: v.number(),
     }),
 
@@ -22,6 +24,8 @@ export default defineSchema({
         senderId: v.id("users"),
         content: v.string(),
         isRead: v.boolean(),
+        isDeleted: v.optional(v.boolean()),
+        reactions: v.optional(v.array(v.object({ emoji: v.string(), userIds: v.array(v.string()) }))),
         createdAt: v.number(),
     }),
 

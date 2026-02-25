@@ -9,9 +9,10 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@clerk/nextjs": "^6.38.1",
+    "@clerk/nextjs": "^6.38.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
     "convex": "^1.32.0",
     "lucide-react": "^0.575.0",
     "next": "16.1.6",
@@ -22,6 +23,10 @@
     "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
+    "@clerk/backend": "^2.32.1",
+    "@clerk/clerk-react": "^5.61.1",
+    "@clerk/shared": "^3.47.0",
+    "@clerk/types": "^4.101.18",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
